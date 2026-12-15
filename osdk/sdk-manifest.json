@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-jsic-472-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiJsic4721",
+  "ontologySha256": "ac831ddc7264de2b0eed6b9361041f5ebd08cd53822207583f16dbec581b25d6",
+  "ontologyMetadataSha256": "dc54851e25682a50a66854d8eac90847aaf6c4f9c53946bf1c66e2d40d13d38b",
+  "sdkTreeSha256": "e64ba772497092c1587681c14651baeb03f65db2f69324ed2ba7fdf1f4d3baee",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "6637f7b4006dbed17311f78951ad15d8a90cb415233aff2f0404ec3daa846552"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "45f7c845863c1fa088d33e72b71c252253fe7e0e3416aa1a434d4b9a6957ed95"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "c222c18c7280c5356a4c88d079e16bc08a6a9881e149b33839c5e3161249fbf9"
+    },
+    {
+      "path": "sdk/ontology/actions/allocateWarehouseCapacity.ts",
+      "sha256": "db3fd91b104b0123464654ceee59f6066599714eb0a80e7c97dfc11863d88827"
+    },
+    {
+      "path": "sdk/ontology/actions/authorizeOutboundDispatch.ts",
+      "sha256": "625d41e1b477df3acf71bde7e632799f1c28b5a16ff47e9200250b2929c44400"
+    },
+    {
+      "path": "sdk/ontology/actions/issueGovernorVerdict.ts",
+      "sha256": "927f2650dd5aefe38d17196d5c1988f782f39278553791fef61c475291979b67"
+    },
+    {
+      "path": "sdk/ontology/actions/logCustodyMeasurement.ts",
+      "sha256": "db81774e497c98b3a14d8fa386fa6828855adcdd3b4f3d1306a5b0e306d9dd1b"
+    },
+    {
+      "path": "sdk/ontology/actions/recordInboundReceipt.ts",
+      "sha256": "afa5b236c24ab1cd427d72e269a659d02d7ece6237255cdfcb518cb0cc2d31d3"
+    },
+    {
+      "path": "sdk/ontology/actions/registerTenantOnboarding.ts",
+      "sha256": "6706343f225c93cbaa54627e36c8f42a012bd1818e4ecafc00ee7667d2f6d795"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "0e2bd3e247c5174dcff1d1d12305e3fa70597f776fccfd151f4172288b1e4b19"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "4d2795e112391c2ed7781137575223a1c46383c26f57321bcb0e44aa26d26660"
+    },
+    {
+      "path": "sdk/ontology/objects/ColdChainCustody.ts",
+      "sha256": "d6c85905ddb760184472eb217fdab4f23a5341e7a3fef091122f7bef9fbdd997"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernorVerdict.ts",
+      "sha256": "0c4ac16ea211f89a624dd07eb4ce95e0433aa846a1a33acf6abbf8f33b65d8a0"
+    },
+    {
+      "path": "sdk/ontology/objects/InboundReceipt.ts",
+      "sha256": "d22801ae2711b55250a302e13dfb6a6867c01d2705193cd1c42001a3ab29f93d"
+    },
+    {
+      "path": "sdk/ontology/objects/OutboundDispatch.ts",
+      "sha256": "e387aacb40a05836e764c806b45d34c9e98d3b9ff7f93deb42225ad68b77786c"
+    },
+    {
+      "path": "sdk/ontology/objects/TenantOnboarding.ts",
+      "sha256": "adf1b7322ef32f0f0692e24ce1556686700799c16a571bb79a4d8ee1f3965dd1"
+    },
+    {
+      "path": "sdk/ontology/objects/WarehouseCapacityAllocation.ts",
+      "sha256": "55d8ef61bb4c3869dd284bde70ae5a69ae0103efcc618bc00cca38b3051b6d4a"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
