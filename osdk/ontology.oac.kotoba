@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-jsic-4721
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.coldchain3plwarehousing.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-jsic-4721")
+  (:iri-base "https://itonami.cloud/ns/coldchain-3pl-warehousing#")
+
+  (class :coldchain-3pl-warehousing/TenantOnboarding
+    (:extends [:kotoba/Resource])
+    (:implements [:coldchain-3pl-warehousing/DomainGovernedArtifact])
+    (:primary-key :coldchain-3pl-warehousing/entityId)
+    (:required [:coldchain-3pl-warehousing/entityId :coldchain-3pl-warehousing/tenantName :coldchain-3pl-warehousing/jsicCode :coldchain-3pl-warehousing/onboardingDate :coldchain-3pl-warehousing/complianceStatus :coldchain-3pl-warehousing/contractTier])
+    (:invariant "For every ColdChainCustody record linked to an InboundReceipt, the time delta between consecutive measurementTimestamp values must not excee")
+    (:meaning "Enforces that every custody record maintains an unbroken, append-only temperature trail from receipt to dispatch with no gaps exceeding the"))
+
+  (class :coldchain-3pl-warehousing/WarehouseCapacityAllocation
+    (:extends [:kotoba/Resource])
+    (:implements [:coldchain-3pl-warehousing/DomainGovernedArtifact])
+    (:primary-key :coldchain-3pl-warehousing/entityId)
+    (:required [:coldchain-3pl-warehousing/entityId :coldchain-3pl-warehousing/allocationId :coldchain-3pl-warehousing/coldZoneId :coldchain-3pl-warehousing/palletPositions :coldchain-3pl-warehousing/temperatureRangeMin :coldchain-3pl-warehousing/temperatureRangeMax :coldchain-3pl-warehousing/allocationStart])
+    (:invariant "The sum of palletPositions across all active WarehouseCapacityAllocation records for any single TenantOnboarding must not exceed the configu")
+    (:meaning "Prevents excessive concentration of warehouse capacity allocation to a single tenant, ensuring operational resilience and fair resource dist"))
+
+  (class :coldchain-3pl-warehousing/InboundReceipt
+    (:extends [:kotoba/Resource])
+    (:implements [:coldchain-3pl-warehousing/DomainGovernedArtifact])
+    (:primary-key :coldchain-3pl-warehousing/entityId)
+    (:required [:coldchain-3pl-warehousing/entityId :coldchain-3pl-warehousing/receiptNumber :coldchain-3pl-warehousing/goodsDescription :coldchain-3pl-warehousing/arrivalTemperature :coldchain-3pl-warehousing/receiptTimestamp :coldchain-3pl-warehousing/complianceVerified :coldchain-3pl-warehousing/quantityPallets])
+    (:invariant "If any ColdChainCustody record linked to an OutboundDispatch has excursionFlag set to true, then no GovernorVerdict with decision 'approve'")
+    (:meaning "Defines the mandatory escalation path when a temperature excursion is detected, ensuring that no dispatch proceeds with goods that have expe"))
+
+  (class :coldchain-3pl-warehousing/ColdChainCustody
+    (:extends [:kotoba/Resource])
+    (:implements [:coldchain-3pl-warehousing/DomainGovernedArtifact])
+    (:primary-key :coldchain-3pl-warehousing/entityId)
+    (:required [:coldchain-3pl-warehousing/entityId :coldchain-3pl-warehousing/custodyId :coldchain-3pl-warehousing/currentTemperature :coldchain-3pl-warehousing/measurementTimestamp :coldchain-3pl-warehousing/sensorId :coldchain-3pl-warehousing/excursionFlag :coldchain-3pl-warehousing/custodyPhase])
+    (:invariant "Every TenantOnboarding record must have jsicCode matching the pattern '^[0-9]{4}$' and must be validated against the JSIC taxonomy, not the")
+    (:meaning "Ensures that the JSIC 4721 classification (refrigerated warehousing) is never conflated with ISIC 4721 (food/beverage/tobacco retail), maint"))
+
+  (class :coldchain-3pl-warehousing/OutboundDispatch
+    (:extends [:kotoba/Resource])
+    (:implements [:coldchain-3pl-warehousing/DomainGovernedArtifact])
+    (:primary-key :coldchain-3pl-warehousing/entityId)
+    (:required [:coldchain-3pl-warehousing/entityId :coldchain-3pl-warehousing/dispatchOrderId :coldchain-3pl-warehousing/destinationFacility :coldchain-3pl-warehousing/dispatchTimestamp :coldchain-3pl-warehousing/stagingReady :coldchain-3pl-warehousing/carrierName :coldchain-3pl-warehousing/totalPallets])
+    (:invariant "No GovernorVerdict may be issued by the same process or session that created the corresponding ColdChainCustody or OutboundDispatch record;")
+    (:meaning "Guarantees that the Governor enforcement layer operates independently from the LLM advisor, preventing any single automated process from bot"))
+
+  (class :coldchain-3pl-warehousing/GovernorVerdict
+    (:extends [:kotoba/Resource])
+    (:implements [:coldchain-3pl-warehousing/DomainGovernedArtifact])
+    (:primary-key :coldchain-3pl-warehousing/entityId)
+    (:required [:coldchain-3pl-warehousing/entityId :coldchain-3pl-warehousing/verdictId :coldchain-3pl-warehousing/decision :coldchain-3pl-warehousing/policyRule :coldchain-3pl-warehousing/verdictTimestamp :coldchain-3pl-warehousing/concentrationLimitBreached :coldchain-3pl-warehousing/evidenceHash])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "Immutable record of a Governor policy enforcement decision (approve, reject, escalate) applied to a cold-chain operation."))
+
+  (relation :coldchain-3pl-warehousing/tenantCapacityAllocation
+    (:from :coldchain-3pl-warehousing/TenantOnboarding)
+    (:to :coldchain-3pl-warehousing/WarehouseCapacityAllocation)
+    (:foreign-key :coldchain-3pl-warehousing/entityId))
+
+  (relation :coldchain-3pl-warehousing/allocationInboundReceipt
+    (:from :coldchain-3pl-warehousing/WarehouseCapacityAllocation)
+    (:to :coldchain-3pl-warehousing/InboundReceipt)
+    (:foreign-key :coldchain-3pl-warehousing/entityId))
+
+  (relation :coldchain-3pl-warehousing/inboundCustodyChain
+    (:from :coldchain-3pl-warehousing/InboundReceipt)
+    (:to :coldchain-3pl-warehousing/ColdChainCustody)
+    (:foreign-key :coldchain-3pl-warehousing/entityId))
+
+  (relation :coldchain-3pl-warehousing/custodyDispatchOrder
+    (:from :coldchain-3pl-warehousing/ColdChainCustody)
+    (:to :coldchain-3pl-warehousing/OutboundDispatch)
+    (:foreign-key :coldchain-3pl-warehousing/entityId))
+
+  (relation :coldchain-3pl-warehousing/governorVerdictTarget
+    (:from :coldchain-3pl-warehousing/GovernorVerdict)
+    (:to :coldchain-3pl-warehousing/ColdChainCustody)
+    (:foreign-key :coldchain-3pl-warehousing/entityId))
+
+  (action :coldchain-3pl-warehousing/register-tenant-onboarding
+    (:target :coldchain-3pl-warehousing/TenantOnboarding)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new tenant onboarding record, validates JSIC classification, and initiates compliance verification workflow."))
+
+  (action :coldchain-3pl-warehousing/allocate-warehouse-capacity
+    (:target :coldchain-3pl-warehousing/WarehouseCapacityAllocation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Assigns refrigerated warehouse space (pallet positions in a cold zone) to a tenant, enforcing the capacity-concentration-limit invariant."))
+
+  (action :coldchain-3pl-warehousing/record-inbound-receipt
+    (:target :coldchain-3pl-warehousing/InboundReceipt)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Logs the arrival of goods at the dock, captures temperature at receipt, and triggers compliance verification."))
+
+  (action :coldchain-3pl-warehousing/log-custody-measurement
+    (:target :coldchain-3pl-warehousing/ColdChainCustody)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends an immutable temperature measurement to the custody ledger, flagging any excursion from the safe range."))
+
+  (action :coldchain-3pl-warehousing/authorize-outbound-dispatch
+    (:target :coldchain-3pl-warehousing/OutboundDispatch)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates and authorizes an outbound dispatch order after verifying staging readiness and custody compliance."))
+
+  (action :coldchain-3pl-warehousing/issue-governor-verdict
+    (:target :coldchain-3pl-warehousing/GovernorVerdict)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records an independent Governor enforcement decision (approve/reject/escalate) against a cold-chain operation, enforcing policy invariants."))
+
+)
