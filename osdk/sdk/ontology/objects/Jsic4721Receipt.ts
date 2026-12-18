@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { WarehouseCapacityAllocation } from './WarehouseCapacityAllocation.js';
+import type { Jsic4721SchemeEntry } from './Jsic4721SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,38 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace TenantOnboarding {
+export namespace Jsic4721Receipt {
   export type PropertyKeys =
-    | 'complianceStatus'
-    | 'contractTier'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'jsicCode'
-    | 'onboardingDate'
-    | 'tenantName'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly capacityAllocations: WarehouseCapacityAllocation.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Jsic4721SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ComplianceStatus'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly complianceStatus: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ContractTier'
-     */
-    readonly contractTier: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -62,12 +58,6 @@ export namespace TenantOnboarding {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -80,21 +70,39 @@ export namespace TenantOnboarding {
     /**
      *   property status: active
      *
-     *   display name: 'JsicCode'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly jsicCode: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OnboardingDate'
+     *   display name: 'ReceiptId'
      */
-    readonly onboardingDate: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'TenantName'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly tenantName: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,38 +115,44 @@ export namespace TenantOnboarding {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<TenantOnboarding, TenantOnboarding.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Jsic4721Receipt, Jsic4721Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof TenantOnboarding.Props = keyof TenantOnboarding.Props,
-  > = $Osdk.Instance<TenantOnboarding, OPTIONS, K>;
+    K extends keyof Jsic4721Receipt.Props = keyof Jsic4721Receipt.Props,
+  > = $Osdk.Instance<Jsic4721Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof TenantOnboarding.Props = keyof TenantOnboarding.Props,
+    K extends keyof Jsic4721Receipt.Props = keyof Jsic4721Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface TenantOnboarding extends $ObjectTypeDefinition {
+export interface Jsic4721Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'TenantOnboarding';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Jsic4721Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: TenantOnboarding.ObjectSet;
-    props: TenantOnboarding.Props;
-    linksType: TenantOnboarding.Links;
-    strictProps: TenantOnboarding.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'TenantOnboarding';
-    description: 'Represents a registered tenant (food producer, distributor, or 3PL partner) that has completed onboarding into the refrigerated warehousing platform under JSIC 4721 classification.';
-    displayName: 'Tenant Onboarding Record';
+    objectSet: Jsic4721Receipt.ObjectSet;
+    props: Jsic4721Receipt.Props;
+    linksType: Jsic4721Receipt.Links;
+    strictProps: Jsic4721Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Jsic4721Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for JSIC-4721.';
+    displayName: 'JSIC-4721 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,30 +160,24 @@ export interface TenantOnboarding extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      capacityAllocations: $ObjectMetadata.Link<WarehouseCapacityAllocation, true>;
+      schemeEntry: $ObjectMetadata.Link<Jsic4721SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ComplianceStatus'
+       *   display name: 'CanonicalTargetId'
        */
-      complianceStatus: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ContractTier'
-       */
-      contractTier: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,12 +193,6 @@ export interface TenantOnboarding extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -203,21 +205,39 @@ export interface TenantOnboarding extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'JsicCode'
+       *   display name: 'OntologyVerificationState'
        */
-      jsicCode: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OnboardingDate'
+       *   display name: 'ReceiptId'
        */
-      onboardingDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TenantName'
+       *   display name: 'RepositoryAnchorId'
        */
-      tenantName: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,22 +250,28 @@ export interface TenantOnboarding extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.TenantOnboarding';
+    rid: 'ri.Jsic4721Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const TenantOnboarding = {
+export const Jsic4721Receipt = {
   type: 'object',
-  apiName: 'TenantOnboarding',
+  apiName: 'Jsic4721Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.TenantOnboarding',
+    rid: 'ri.Jsic4721Receipt',
   },
-} satisfies TenantOnboarding & { internalDoNotUseMetadata: { rid: string } } as TenantOnboarding;
+} satisfies Jsic4721Receipt & { internalDoNotUseMetadata: { rid: string } } as Jsic4721Receipt;

@@ -8,23 +8,29 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace allocateWarehouseCapacity {
+export namespace registerConceptNode {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    allocationId: {
-      displayName: 'AllocationId';
+    canonicalLabel: {
+      displayName: 'CanonicalLabel';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    allocationStart: {
-      displayName: 'AllocationStart';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
-    coldZoneId: {
-      displayName: 'ColdZoneId';
+    classificationCode: {
+      displayName: 'ClassificationCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -41,12 +47,6 @@ export namespace allocateWarehouseCapacity {
       nullable: false;
       type: 'boolean';
     };
-    entityId: {
-      displayName: 'EntityId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -59,23 +59,35 @@ export namespace allocateWarehouseCapacity {
       nullable: false;
       type: 'string';
     };
-    palletPositions: {
-      displayName: 'PalletPositions';
+    hierarchyDepth: {
+      displayName: 'HierarchyDepth';
       multiplicity: false;
       nullable: false;
       type: 'integer';
     };
-    temperatureRangeMax: {
-      displayName: 'TemperatureRangeMax';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'double';
+      type: 'string';
     };
-    temperatureRangeMin: {
-      displayName: 'TemperatureRangeMin';
+    parentConceptCode: {
+      displayName: 'ParentConceptCode';
       multiplicity: false;
       nullable: true;
-      type: 'double';
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,30 +104,34 @@ export namespace allocateWarehouseCapacity {
   };
 
   /**
-   * Assigns refrigerated warehouse space (pallet positions in a cold zone) to a tenant, enforcing the capacity-concentration-limit invariant.
+   * Deterministically register a JSIC-4721 concept node from the official codebook.
    */
   export interface Params {
-    readonly allocationId: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalLabel: ActionParam.PrimitiveType<'string'>;
 
-    readonly allocationStart?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly coldZoneId: ActionParam.PrimitiveType<'string'>;
+    readonly classificationCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly conceptNodeId: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly entityId: ActionParam.PrimitiveType<'string'>;
-
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly palletPositions: ActionParam.PrimitiveType<'integer'>;
+    readonly hierarchyDepth: ActionParam.PrimitiveType<'integer'>;
 
-    readonly temperatureRangeMax?: ActionParam.PrimitiveType<'double'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly temperatureRangeMin?: ActionParam.PrimitiveType<'double'> | null;
+    readonly parentConceptCode?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly schemeEntryId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,69 +141,71 @@ export namespace allocateWarehouseCapacity {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Assigns refrigerated warehouse space (pallet positions in a cold zone) to a tenant, enforcing the capacity-concentration-limit invariant.
+     * Deterministically register a JSIC-4721 concept node from the official codebook.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: allocateWarehouseCapacity.Params,
+      args: registerConceptNode.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<allocateWarehouseCapacity.Params>,
+      args: ReadonlyArray<registerConceptNode.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Assigns refrigerated warehouse space (pallet positions in a cold zone) to a tenant, enforcing the capacity-concentration-limit invariant.
+ * Deterministically register a JSIC-4721 concept node from the official codebook.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} allocationId
- * @param {ActionParam.PrimitiveType<"timestamp">} [allocationStart]
- * @param {ActionParam.PrimitiveType<"string">} coldZoneId
+ * @param {ActionParam.PrimitiveType<"string">} canonicalLabel
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} classificationCode
+ * @param {ActionParam.PrimitiveType<"string">} conceptNodeId
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"integer">} palletPositions
- * @param {ActionParam.PrimitiveType<"double">} [temperatureRangeMax]
- * @param {ActionParam.PrimitiveType<"double">} [temperatureRangeMin]
+ * @param {ActionParam.PrimitiveType<"integer">} hierarchyDepth
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [parentConceptCode]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [schemeEntryId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface allocateWarehouseCapacity extends ActionDefinition<allocateWarehouseCapacity.Signatures> {
+export interface registerConceptNode extends ActionDefinition<registerConceptNode.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'allocateWarehouseCapacity';
-    description: 'Assigns refrigerated warehouse space (pallet positions in a cold zone) to a tenant, enforcing the capacity-concentration-limit invariant.';
-    displayName: 'Allocate Warehouse Capacity';
+    apiName: 'registerConceptNode';
+    description: 'Deterministically register a JSIC-4721 concept node from the official codebook.';
+    displayName: 'Register Concept Node';
     modifiedEntities: {
-      WarehouseCapacityAllocation: {
+      Jsic4721ConceptNode: {
         created: true;
         modified: false;
       };
     };
-    parameters: allocateWarehouseCapacity.ParamsDefinition;
-    rid: 'ri.action.allocate-warehouse-capacity';
+    parameters: registerConceptNode.ParamsDefinition;
+    rid: 'ri.action.register-concept-node';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'allocate-warehouse-capacity';
+    unsanitizedApiName: 'register-concept-node';
 
-    signatures: allocateWarehouseCapacity.Signatures;
+    signatures: registerConceptNode.Signatures;
   };
-  apiName: 'allocateWarehouseCapacity';
+  apiName: 'registerConceptNode';
   type: 'action';
-  unsanitizedApiName: 'allocate-warehouse-capacity';
+  unsanitizedApiName: 'register-concept-node';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const allocateWarehouseCapacity: allocateWarehouseCapacity = {
-  apiName: 'allocateWarehouseCapacity',
+export const registerConceptNode: registerConceptNode = {
+  apiName: 'registerConceptNode',
   type: 'action',
-  unsanitizedApiName: 'allocate-warehouse-capacity',
+  unsanitizedApiName: 'register-concept-node',
   osdkMetadata: $osdkMetadata,
 };
