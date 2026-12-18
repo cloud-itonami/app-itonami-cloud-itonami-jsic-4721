@@ -1,6 +1,6 @@
-export { ColdChainCustody } from './objects/ColdChainCustody.js';
-export { GovernorVerdict } from './objects/GovernorVerdict.js';
-export { InboundReceipt } from './objects/InboundReceipt.js';
-export { OutboundDispatch } from './objects/OutboundDispatch.js';
-export { TenantOnboarding } from './objects/TenantOnboarding.js';
-export { WarehouseCapacityAllocation } from './objects/WarehouseCapacityAllocation.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Jsic4721ConceptNode } from './objects/Jsic4721ConceptNode.js';
+export { Jsic4721CrosswalkEdge } from './objects/Jsic4721CrosswalkEdge.js';
+export { Jsic4721Receipt } from './objects/Jsic4721Receipt.js';
+export { Jsic4721SchemeEntry } from './objects/Jsic4721SchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';

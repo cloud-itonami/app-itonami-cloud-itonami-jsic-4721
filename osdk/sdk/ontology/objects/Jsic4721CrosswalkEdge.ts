@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { TenantOnboarding } from './TenantOnboarding.js';
-import type { InboundReceipt } from './InboundReceipt.js';
+import type { Jsic4721ConceptNode } from './Jsic4721ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,46 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace WarehouseCapacityAllocation {
+export namespace Jsic4721CrosswalkEdge {
   export type PropertyKeys =
-    | 'allocationId'
-    | 'allocationStart'
-    | 'coldZoneId'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'palletPositions'
-    | 'temperatureRangeMax'
-    | 'temperatureRangeMin'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly inboundReceipts: InboundReceipt.ObjectSet;
-    readonly tenant: $SingleLinkAccessor<TenantOnboarding>;
+    readonly sourceConcept: $SingleLinkAccessor<Jsic4721ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AllocationId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly allocationId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'AllocationStart'
+     *   display name: 'ConceptNodeId'
      */
-    readonly allocationStart: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ColdZoneId'
-     */
-    readonly coldZoneId: $PropType['string'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -65,15 +58,15 @@ export namespace WarehouseCapacityAllocation {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -89,21 +82,33 @@ export namespace WarehouseCapacityAllocation {
     /**
      *   property status: active
      *
-     *   display name: 'PalletPositions'
+     *   display name: 'MappingRelation'
      */
-    readonly palletPositions: $PropType['integer'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TemperatureRangeMax'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly temperatureRangeMax: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TemperatureRangeMin'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly temperatureRangeMin: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConceptCode'
+     */
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -119,35 +124,35 @@ export namespace WarehouseCapacityAllocation {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<WarehouseCapacityAllocation, WarehouseCapacityAllocation.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Jsic4721CrosswalkEdge, Jsic4721CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof WarehouseCapacityAllocation.Props = keyof WarehouseCapacityAllocation.Props,
-  > = $Osdk.Instance<WarehouseCapacityAllocation, OPTIONS, K>;
+    K extends keyof Jsic4721CrosswalkEdge.Props = keyof Jsic4721CrosswalkEdge.Props,
+  > = $Osdk.Instance<Jsic4721CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof WarehouseCapacityAllocation.Props = keyof WarehouseCapacityAllocation.Props,
+    K extends keyof Jsic4721CrosswalkEdge.Props = keyof Jsic4721CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface WarehouseCapacityAllocation extends $ObjectTypeDefinition {
+export interface Jsic4721CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'WarehouseCapacityAllocation';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Jsic4721CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: WarehouseCapacityAllocation.ObjectSet;
-    props: WarehouseCapacityAllocation.Props;
-    linksType: WarehouseCapacityAllocation.Links;
-    strictProps: WarehouseCapacityAllocation.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'WarehouseCapacityAllocation';
-    description: 'Tracks the allocation of refrigerated warehouse space (pallet positions, cold zones) to a specific tenant for a defined period.';
-    displayName: 'Warehouse Capacity Allocation';
+    objectSet: Jsic4721CrosswalkEdge.ObjectSet;
+    props: Jsic4721CrosswalkEdge.Props;
+    linksType: Jsic4721CrosswalkEdge.Links;
+    strictProps: Jsic4721CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Jsic4721CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting JSIC-4721 concepts to external registries.';
+    displayName: 'JSIC-4721 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,37 +160,30 @@ export interface WarehouseCapacityAllocation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      inboundReceipts: $ObjectMetadata.Link<InboundReceipt, true>;
-      tenant: $ObjectMetadata.Link<TenantOnboarding, false>;
+      sourceConcept: $ObjectMetadata.Link<Jsic4721ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AllocationId'
+       *   display name: 'CanonicalTargetId'
        */
-      allocationId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'AllocationStart'
+       *   display name: 'ConceptNodeId'
        */
-      allocationStart: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ColdZoneId'
-       */
-      coldZoneId: $PropertyDef<'string', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -195,15 +193,15 @@ export interface WarehouseCapacityAllocation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -219,21 +217,33 @@ export interface WarehouseCapacityAllocation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PalletPositions'
+       *   display name: 'MappingRelation'
        */
-      palletPositions: $PropertyDef<'integer', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TemperatureRangeMax'
+       *   display name: 'OntologyVerificationState'
        */
-      temperatureRangeMax: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TemperatureRangeMin'
+       *   display name: 'RepositoryAnchorId'
        */
-      temperatureRangeMin: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConceptCode'
+       */
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -247,21 +257,21 @@ export interface WarehouseCapacityAllocation extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.WarehouseCapacityAllocation';
+    rid: 'ri.Jsic4721CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const WarehouseCapacityAllocation = {
+export const Jsic4721CrosswalkEdge = {
   type: 'object',
-  apiName: 'WarehouseCapacityAllocation',
+  apiName: 'Jsic4721CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.WarehouseCapacityAllocation',
+    rid: 'ri.Jsic4721CrosswalkEdge',
   },
-} satisfies WarehouseCapacityAllocation & { internalDoNotUseMetadata: { rid: string } } as WarehouseCapacityAllocation;
+} satisfies Jsic4721CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Jsic4721CrosswalkEdge;
